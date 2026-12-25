@@ -128,7 +128,7 @@ Tp  = 3.221357403048232;
 u   = 0.012153593988908;
 ```
 
-The provided values correspond to a vertical orbit near the Earth–Moon L2 point with Jacobi constant C ≈ 3.0776 LU²/TU².
+The provided values correspond to a halo orbit near the Earth–Moon L2 point with Jacobi constant C ≈ 3.0794 LU²/TU².
 
 ### 3. Set algorithm parameters
 Key tunable parameters are grouped near the top of each section:
@@ -209,7 +209,7 @@ E∞       = max_i ‖r̃_i − r_i‖₂                          (absolute pos
 
 ## Known Limitations
 
-- **Eigenvector indexing** — The center manifold eigenvector is extracted at hardcoded indices `vec(:,2:3)` of the monodromy matrix. This is valid for the vertical orbit provided, but should be verified for other orbit families by inspecting the imaginary parts of `w_P` before proceeding.
+- **Eigenvector indexing** — The center manifold eigenvector is extracted at hardcoded indices `vec(:,2:3)` of the monodromy matrix. This is valid for the halo orbit provided, but should be verified for other orbit families by inspecting the imaginary parts of `w_P` before proceeding.
 - **Resonance handling** — The resonance detection threshold (`1e-3 rad/TU`) may require tuning for orbit families with different frequency scales.
 - **Computational cost** — The collocation constraints launch `ode113` integrations inside `lsqnonlin`. For large harmonic bases or many arc segments, runtimes can be significant. Parallel evaluation (`UseParallel: true`) is enabled by default and strongly recommended.
 - **Near-resonance behavior** — Continuation slows near rational frequency ratios ω₀/ωₚ ≈ integer. The algorithm reduces step size and retries, but may terminate early near strong resonances.

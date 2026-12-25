@@ -50,7 +50,7 @@ end
 y(2,:)      = ReduceSignal(y(1,:), t, A_iter(1), B_iter(1), w_iter(1));
 y_win(2,:)  = y(2,:) .* window;
 y_recon     = ReconSig(A_iter, B_iter, w_iter, t);
-ii = ii + 1;
+ii = 2;    % frequency index (1 is the zero-frequency component)
 
 % --- Steps 1-M: iterative frequency extraction ---
 while 1

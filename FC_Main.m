@@ -60,7 +60,7 @@ TU = 3.751971301332566e+05;         % seconds per time unit
 Np = 2^14;                          % number of time nodes along the PO
 
 % --- Initial conditions for the reference PO [x, y, z, xdot, ydot, zdot] ---
-% NOTE: This orbit is a vertical orbit near the Earth-Moon L2 point.
+% NOTE: This orbit is a halo orbit near the Earth-Moon L2 point.
 %       Modify ICp and Tp to target a different reference orbit.
 ICp = [1.153555180492936, 0, 0.139438085327783, 0, -0.215370605225172, 0];
 Tp  = 3.221357403048232;            % initial guess for orbital period [TU]
@@ -121,7 +121,7 @@ end
 % of the surrounding QPO family.
 %
 % NOTE: The center manifold eigenvectors (columns 2 and 3 below) are
-% hardcoded by index. This is valid for the vertical orbit used here,
+% hardcoded by index. This is valid for the halo orbit used here,
 % where the center pair is consistently the 2nd/3rd eigenvalue. For
 % other orbit families, verify the index against the imaginary part of
 % w_P before proceeding.
@@ -133,7 +133,7 @@ phi    = reshape(s(end,7:end), 6, 6);
 w_P = 1/Tp * log(diag(val))           % display Poincare exponents
 
 % Extract center manifold eigenvectors and quasi-periodic frequency
-% WARNING: indices 2:3 are hardcoded -- verify for non-vertical orbits
+% WARNING: indices 2:3 are hardcoded -- verify for other orbits
 vec_center = vec(:,2:3);
 w_P        = abs(w_P(3));              % second fundamental frequency [rad/TU]
 
